@@ -29,8 +29,10 @@ func (s *stubBackend) Embed(_ context.Context, texts []string) ([][]float32, err
 	return out, nil
 }
 
-func (s *stubBackend) Health(context.Context) HealthStatus { return HealthStatus{OK: true, Detail: s.id} }
-func (s *stubBackend) Close() error                        { return nil }
+func (s *stubBackend) Health(context.Context) HealthStatus {
+	return HealthStatus{OK: true, Detail: s.id}
+}
+func (s *stubBackend) Close() error { return nil }
 
 func TestInterfaceContract(t *testing.T) {
 	var b InferenceBackend = &stubBackend{id: "stub"}
